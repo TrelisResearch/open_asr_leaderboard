@@ -75,6 +75,7 @@ from . import (
     soniox_provider,
     speechmatics_provider,
     sprag_provider,
+    trelis_provider,
     yoob_provider,
     zoom_provider,
 )

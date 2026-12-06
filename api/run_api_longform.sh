@@ -20,6 +20,7 @@ MODEL_CONFIGS=(
     # "elevenlabs/scribe_v2          2"
     # "reson8/resonant-1             4"
     # "OtterAI/speech-v3.1          6"
+    # "trelis/multispeaker          4"
 )
 
 # ── Datasets: "dataset_path:config:split" ────────────────────────────────────
@@ -81,6 +82,7 @@ for model_cfg in "${MODEL_CONFIGS[@]}"; do
             -e AZURE_API_KEY="${AZURE_API_KEY:-}" \
             -e SONIOX_API_KEY="${SONIOX_API_KEY:-}" \
             -e OTTERAI_API_KEY -e OTTERAI_API_URL -e OTTERAI_LONG_FORM=1 \
+            -e TRELIS_API_KEY="${TRELIS_API_KEY:-}" -e TRELIS_API_URL="${TRELIS_API_URL:-}" \
             -v "${RUNDIR}/results:/app/results" \
             -v "${REPO_ROOT}/../normalizer:/app/normalizer" \
             -v "${HF_CACHE_DIR}:/hf_cache" \
