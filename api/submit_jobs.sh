@@ -57,6 +57,8 @@ MODEL_CONFIGS=(
     # "reson8/resonant-1             16"
     # "reson8/resonant-1-flash       16"
     # "reson8/rumble-2               16"
+    # "trelis/streaming-transcription-1       16"
+    # "trelis/single-speaker-transcription-1  16"
 )
 
 # ── Datasets: "name split [dataset_path]" ─────────────────────────────────────
@@ -105,6 +107,9 @@ for model_cfg in "${MODEL_CONFIGS[@]}"; do
             # SPGISpeech references remove some repetitions, so disable Azure's verbatim prompt.
             PROMPT_ARG="--prompt="
         fi
+        if [[ "$MODEL_ID" == trelis/* && "$DATASET" == "spgispeech" ]]; then
+            PROMPT_ARG="--prompt=clean"
+        fi
 
         echo "Submitting job: model=${MODEL_ID} dataset_path=${DATASET_PATH} dataset=${DATASET} split=${SPLIT}"
 
@@ -123,6 +128,7 @@ for model_cfg in "${MODEL_CONFIGS[@]}"; do
             --secrets AQUAVOICE_API_KEY="$AQUAVOICE_API_KEY" \
             --secrets ZOOM_API_KEY="$ZOOM_API_KEY" \
             --secrets AZURE_API_KEY="$AZURE_API_KEY" \
+            --secrets TRELIS_API_KEY="${TRELIS_API_KEY:-}" \
             --env AZURE_REGION="$AZURE_REGION" \
             --env HF_AUDIO_DECODER_BACKEND="soundfile" \
             ${NAMESPACE_ARG} \

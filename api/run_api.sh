@@ -49,6 +49,8 @@ MODEL_CONFIGS=(
     # "yoob/yoob-asr-pro-v1          16"
     # "lokutor/conv-2.0              8"
     # "gabsy/gabsy-ear               8"
+    # "trelis/streaming-transcription-1       16"
+    # "trelis/single-speaker-transcription-1  16"
 )
 DEFAULT_DATASET_PATH="${DEFAULT_DATASET_PATH:-hf-audio/open-asr-leaderboard}"
 
@@ -132,8 +134,8 @@ for model_cfg in "${MODEL_CONFIGS[@]}"; do
             # SPGISpeech references remove some repetitions, so disable Azure's verbatim prompt.
             PROMPT_ARG="--prompt="
         fi
-        if [[ "$MODEL_ID" == "gabsy/gabsy-ear" && "$DATASET" == "spgispeech" ]]; then
-            # SPGISpeech references leave out repetitions and filler words: Gabsy's clean transcript mode.
+        if [[ ( "$MODEL_ID" == "gabsy/gabsy-ear" || "$MODEL_ID" == trelis/* ) && "$DATASET" == "spgispeech" ]]; then
+            # SPGISpeech references leave out repetitions and filler words: clean transcript mode.
             PROMPT_ARG="--prompt=clean"
         fi
 
@@ -176,6 +178,7 @@ for model_cfg in "${MODEL_CONFIGS[@]}"; do
             -e OPUSCLIP_API_KEY="${OPUSCLIP_API_KEY:-}" -e OPUSCLIP_API_URL="${OPUSCLIP_API_URL:-}" \
             -e YOOB_API_KEY="${YOOB_API_KEY:-}" -e YOOB_API_URL="${YOOB_API_URL:-}" \
             -e GABSY_API_KEY="${GABSY_API_KEY:-}" -e GABSY_API_URL="${GABSY_API_URL:-}" \
+            -e TRELIS_API_KEY="${TRELIS_API_KEY:-}" -e TRELIS_API_URL="${TRELIS_API_URL:-}" \
             -v "${RUNDIR}/results:/app/results" \
             -v "${REPO_ROOT}/../normalizer:/app/normalizer" \
             -v "${HF_CACHE_DIR}:/hf_cache" \

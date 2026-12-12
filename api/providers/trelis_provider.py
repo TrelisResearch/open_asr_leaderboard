@@ -23,7 +23,16 @@ SR = 16000
 POLL_S = 5
 JOB_TIMEOUT_S = 4 * 3600
 
-VARIANT_MODELS = {"multispeaker": "multispeaker", "batch": "batch"}
+VARIANT_MODELS = {
+    "streaming": "streaming-transcription-1",
+    "streaming-transcription-1": "streaming-transcription-1",
+    "batch": "single-speaker-transcription-1",
+    "single-speaker-transcription-1": "single-speaker-transcription-1",
+    "multispeaker": "multispeaker-transcription-1",
+    "multispeaker-transcription-1": "multispeaker-transcription-1",
+    "tara": "tara-1",
+    "tara-1": "tara-1",
+}
 MODES = {None: "true", "": "true", "verbatim": "true", "clean": "false"}
 
 
@@ -99,6 +108,10 @@ class TrelisProvider(APIProvider):
             ),
             "transcription request",
         ).json()
+
+        # Short-form clips (<= 28 s) on single-speaker and streaming models return synchronously (HTTP 200).
+        if isinstance(job.get("text"), str):
+            return job["text"].strip()
 
         deadline = time.monotonic() + JOB_TIMEOUT_S
         while job.get("status") in ("queued", "running"):

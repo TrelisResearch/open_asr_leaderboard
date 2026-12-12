@@ -35,6 +35,8 @@ MODEL_CONFIGS=(
     # "sprag/symphony                8"
     # "sophea/asr-k1                 16"   # English + German only (DATASETS="fleurs:de mcv:de")
     # "lokutor/conv-2.0              8"
+    # "trelis/streaming-transcription-1       16"
+    # "trelis/single-speaker-transcription-1  16"
 )
 
 DATASET_PATH="hf-audio/open-asr-leaderboard-multilingual-datasets"
@@ -223,6 +225,7 @@ for model_cfg in "${MODEL_CONFIGS[@]}"; do
             -e META_FILE_MODE="${META_FILE_MODE:-}" \
             -e META_STREAM_MODE="${META_STREAM_MODE:-}" \
             -e META_STREAMING_PACE="${META_STREAMING_PACE:-}" \
+            -e TRELIS_API_KEY="${TRELIS_API_KEY:-}" -e TRELIS_API_URL="${TRELIS_API_URL:-}" \
             -v "${RUNDIR}/results:/app/results" \
             -v "${REPO_ROOT}/../normalizer:/app/normalizer" \
             -v "${HF_CACHE_DIR}:/hf_cache" \
